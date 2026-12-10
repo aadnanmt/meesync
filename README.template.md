@@ -5,7 +5,7 @@
 _I build small, fast, static-first tools and run them on the edge. If it can be static, it ships
 static. Stay simple for now, use or mix it with other tools if needed._
 
-**Now:** i drowning again, i messed it up again, exhausted again
+**Now:** accepting my limits and managing low power survival mode
 
 ### Current Stack [ █_▀ ]
 
