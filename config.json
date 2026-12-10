@@ -1,5 +1,11 @@
 {
-  "allowedOwner": ["aadnanmt", "nanoolabs"],
+  "allowedOwner": [
+    "aadnanmt",
+    "nanoolabs"
+  ],
+  "includeForks": false,
+  "includePrivate": true,
+  "repoLimit": 60,
   "excludedLanguages": [
     "EJS",
     "Stylus",
