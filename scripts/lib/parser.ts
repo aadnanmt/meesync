@@ -1,4 +1,4 @@
-import { ContributionWeek, GitHubUser, LangStat } from '../types.ts'
+import type { ContributionWeek, GitHubUser, LangStat } from '../types.ts'
 import config from '../../config.json' with { type: 'json' }
 
 // Config for filtering repos and languages

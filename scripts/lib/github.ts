@@ -1,4 +1,4 @@
-import { GitHubGqlResponse } from '../types.ts'
+import type { GitHubGqlResponse } from '../types.ts'
 import config from '../../config.json' with { type: 'json' }
 
 const { repoLimit, includeForks, includePrivate } = config
