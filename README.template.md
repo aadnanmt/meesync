@@ -9,11 +9,15 @@ static. Stay simple for now, use or mix it with other tools if needed._
 
 ### Current Stack [ █_▀ ]
 
-- **Frontend** `TS/JS (Astro)` `CSS (Tailwind/UnoCSS)`
+- **Frontend** `TS/JS (Astro/Svelte)` · `CSS (Tailwind/UnoCSS)`
 - **Backend** `TS (Hono)`
-- **Databases** `SQLite (libSQL)` `Redis`
-- **System** `Arch (Niri)` `Fish/Bash` `Kitty`
-- **Tooling** `Neovim` `Git` `Podman` `Deno` `NodeJS (pnpm)`
+- **Databases** `SQLite (libSQL)` · `Redis`
+- **System** `Arch (Niri)` · `Fish/Bash` · `Kitty`
+- **Tooling** `Neovim` · `Git` · `Podman` · `Deno` · `NodeJS (pnpm)`
+
+### Featured projects [ ^■^ ]
+
+{{projects}}
 
 ### Dev activity [ ■_■ ]
 
