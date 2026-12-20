@@ -3,6 +3,11 @@
     "aadnanmt",
     "nanoolabs"
   ],
+  "spotlightRepos": [
+    "aadnanmt/garden.bynan.dev",
+    "nanoolabs/packages",
+    "nanoolabs/cdn"
+  ],
   "includeForks": false,
   "includePrivate": true,
   "repoLimit": 60,

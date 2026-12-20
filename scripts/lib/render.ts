@@ -35,6 +35,34 @@ export function formatLanguages(languageData: LangStat[]): string[] {
   })
 }
 
+/**
+ * Format project spotlight: plain info per repo
+ *
+ * this show repo link, primary language, last updated; yappp minimal info
+ * per user request. returns single string with prefix per line
+ */
+export function formatProjects(
+  projectsData: {
+    owner: string
+    name: string
+    primaryLanguage: string
+    updatedAt: string
+  }[],
+): string {
+  return projectsData
+    .map(({ owner, name, primaryLanguage, updatedAt }) => {
+      const updated = new Date(updatedAt).toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      })
+      const lang = primaryLanguage ? `**${primaryLanguage}**` : ''
+      return `- The **[${name}](https://github.com/${owner}/${name})** is built with ${lang} and was last updated on ${updated}.`
+        .trimEnd()
+    })
+    .join('\n')
+}
+
 // Format last 7 days commit activity as ASCII bars
 export function formatCommits(user: GitHubUser): string[] {
   const commitData = parseCommit(user)
@@ -57,8 +85,10 @@ export function buildReadme(
   template: string,
   statsOutput: string,
   commitOutput: string,
+  projectsOutput: string = '',
 ): string {
   return template
     .replace('{{languages}}', statsOutput)
     .replace('{{commit}}', commitOutput)
+    .replace('{{projects}}', projectsOutput)
 }

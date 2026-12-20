@@ -80,6 +80,35 @@ export function parseCodebaseStats(data: GitHubUser) {
 }
 
 /**
+ * Select repos explicit listed in config.spotlightRepos
+ * user choose which repos to feature, instead of
+ * auto-displaying popular or newest.
+ * keep spotlight focused and intentional.
+ */
+function isSpotlightRepo(repo: { owner?: { login?: string }; name?: string | null } | null) {
+  if (!repo) return false
+  const owner = repo.owner?.login ?? ''
+  const name = repo.name ?? ''
+  return config.spotlightRepos.includes(`${owner}/${name}`)
+}
+
+/**
+ * Project spotlight: name + primary language + last updated
+ * spotlight show plain info per repo name, primaryLanguage,
+ * updatedAt. kept minimal per user requset
+ */
+export function parseProjects(data: GitHubUser) {
+  return data.repositories.nodes
+    .filter(isSpotlightRepo)
+    .map((repo) => ({
+      owner: repo.owner?.login ?? '',
+      name: repo.name,
+      primaryLanguage: repo.primaryLanguage?.name ?? '',
+      updatedAt: repo.updatedAt,
+    }))
+}
+
+/**
  * Calculate current contribution streak (consecutive day with commits)
  *
  * iterate from last day backwards; stop at first day with 0 commits.

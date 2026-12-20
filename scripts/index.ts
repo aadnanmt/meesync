@@ -4,8 +4,14 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fetchData } from './lib/github.ts'
 import { buildStatsJson } from './lib/json.ts'
-import { buildReadme, formatCommits, formatLanguages, renderSection } from './lib/render.ts'
-import { parseCodebaseStats, parseLanguage, parseStreak } from './lib/parser.ts'
+import {
+  buildReadme,
+  formatCommits,
+  formatLanguages,
+  formatProjects,
+  renderSection,
+} from './lib/render.ts'
+import { parseCodebaseStats, parseLanguage, parseProjects, parseStreak } from './lib/parser.ts'
 import config from '../config.json' with { type: 'json' }
 
 const { output } = config
@@ -23,6 +29,9 @@ async function main() {
   const codebaseMetrics = parseCodebaseStats(user)
   const mb = codebaseMetrics.totalDiskUsage / 1024
   const storageStr = mb > 1024 ? `${(mb / 1024).toFixed(2)} GB` : `${mb.toFixed(2)} MB`
+
+  const projectsData = parseProjects(user)
+  const projectsOutput = formatProjects(projectsData)
 
   const stats: string[] = []
 
@@ -56,7 +65,7 @@ async function main() {
     commitSection = renderSection(user.login, 'commit', [
       ...formatCommits(user),
       '',
-      `Total: ${user.contributionsCollection.contributionCalendar.totalContributions.toLocaleString()} commits in last year`,
+      `Total: ${user.contributionsCollection.contributionCalendar.totalContributions.toLocaleString()} contributions in last year`,
     ])
   }
 
@@ -70,7 +79,7 @@ async function main() {
     )
     writeFileSync(
       outputPath,
-      buildReadme(template, stats.join('\n\n'), commitSection),
+      buildReadme(template, stats.join('\n\n'), commitSection, projectsOutput),
     )
   }
 
