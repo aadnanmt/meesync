@@ -1,10 +1,13 @@
-// scripts/lib/json.ts
 // Build stats JSON object from GitHub user data
 import type { GitHubUser } from '../types.ts'
 import { parseCodebaseStats, parseLanguage, parseStreak } from './parser.ts'
 
 export function buildStatsJson(user: GitHubUser) {
   const languageData = parseLanguage(user)
+  /**
+   * totalSize compute here (not in parser.ts) because percentage is
+   * presentation concern for JSON output
+   */
   const totalSize = languageData.reduce((acc, [, size]) => acc + size, 0)
 
   return {
