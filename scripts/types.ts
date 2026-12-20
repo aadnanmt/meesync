@@ -7,6 +7,11 @@
  */
 export interface RepositoryNode {
   diskUsage: number
+  name: string
+  updatedAt: string
+  primaryLanguage: {
+    name: string
+  } | null
   licenseInfo: {
     spdxId: string
   } | null

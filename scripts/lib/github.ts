@@ -19,8 +19,10 @@ function buildQuery(): string {
   const affiliationsStr = `[${affiliations.join(', ')}]`
 
   /**
-   * languages(first: 10) = top 10 languages per repo by byte size
-   * contributionsCollection = last 52 weeks of contribution days (for streak + bar)
+   * repoLimit = max repos fetched per request.
+   * name + updatedAt + primaryLanguage needed for spotlight projects.
+   * languages(first: 10) = top 10 languages per repo by byte size.
+   * contributionsCollection = last 52 weeks of contribution days (streak + bar).
    */
   return `
   query {
@@ -32,6 +34,11 @@ function buildQuery(): string {
       repositories(first: ${repoLimit}, ownerAffiliations: ${affiliationsStr}, isFork: ${includeForks}) {
         nodes {
           diskUsage
+          name
+          updatedAt
+          primaryLanguage {
+            name
+          }
           licenseInfo {
             spdxId
           }
