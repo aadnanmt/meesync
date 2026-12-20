@@ -5,8 +5,6 @@
 _I build small, fast, static-first tools and run them on the edge. If it can be static, it ships
 static. Stay simple for now, use or mix it with other tools if needed._
 
-**Now:** accepting my limits and managing low power survival mode
-
 ### Current Stack [ █_▀ ]
 
 - **Frontend** `TS/JS (Astro/Svelte)` · `CSS (Tailwind/UnoCSS)`
