@@ -79,7 +79,7 @@ export function parseCodebaseStats(data: GitHubUser) {
   return { repoCount, totalDiskUsage, mainLicense }
 }
 
-/** 
+/**
  * Calculate current contribution streak (consecutive day with commits)
  *
  * iterate from last day backwards; stop at first day with 0 commits.

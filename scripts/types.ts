@@ -27,13 +27,13 @@ export interface RepositoryNode {
 /**
  * Language aggregate: name, total byte, GitHub language color
  *
- * tuple [name, size, color] instead of object; stable position makes
+ * tuple `[name, size, color]` instead of object; stable position makes
  * sortin and destructuring shorter in parser.ts / render.ts / json.ts
  */
 export type LangStat = [name: string, size: number, color: string | null]
 
 /**
- * date is ISO 8601 string (from GitHub) so can parse with Date() for
+ * date is ISO 8601 string (from GitHub) so can parse with `Date()` for
  * weekday formatting in render.ts without extra libraries
  */
 export interface ContributionDay {
@@ -74,7 +74,7 @@ export interface GitHubUser {
 /**
  * GraphQL response wrapper (viewer only, the query never selects user(login:))
  *
- * data.errors handle separate in github.ts; this type only describes
+ * `data.errors` handle separate in github.ts; this type only describes
  * happy-path payload. viewer optional becausee GraphQL may return null on
  * partial failure without top-level errors
  */
