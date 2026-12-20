@@ -4,7 +4,11 @@ import config from '../../config.json' with { type: 'json' }
 // Config for filtering repos and languages
 const { allowedOwner, excludedLanguages, topLanguagesCount } = config
 
-// Check if repo belong to allowed owners
+/**
+ * owned-repo filter used by `parseCodebaseStats`, `parseLanguage`, `parseLanguage`.
+ * ensures only repos user "owns" (per config) contribute to stats, so
+ * forks and org repos you don't control are excluded.
+ */
 function isOwnRepo(repo: { owner?: { login?: string } | null } | null) {
   return (
     !!repo?.owner?.login &&
@@ -12,7 +16,12 @@ function isOwnRepo(repo: { owner?: { login?: string } | null } | null) {
   )
 }
 
-// language bytes across owned repos, filter excluded, sort by size
+/** Language bytes across owned repos, filter excluded, sort by size
+ *
+ * use `LangStat` tuple `[name, size, color]` from types.ts; stable position
+ * makes destructuring shorter in render.ts / json.ts. exclude config.languages
+ * to drop not a language preference. then slices to top N for a readable bar chart
+ */
 export function parseLanguage(data: GitHubUser): LangStat[] {
   const langMap: Record<string, { size: number; color: string | null }> = {}
 
@@ -32,7 +41,12 @@ export function parseLanguage(data: GitHubUser): LangStat[] {
     .map(([name, { size, color }]): LangStat => [name, size, color])
 }
 
-// Get last 7 days contribution data
+/**
+ * Get last 7 days contribution data
+ *
+ * flatMap weeks -> days, then `slice(-7)` = last 7 days for commit
+ * bar chart in the README. Full calendar has ~52 weeks; only need recent
+ */
 export function parseCommit(data: GitHubUser) {
   const calendar = data.contributionsCollection.contributionCalendar
   return calendar.weeks
@@ -40,7 +54,12 @@ export function parseCommit(data: GitHubUser) {
     .slice(-7)
 }
 
-// Repo stats: count, total disk usage, most common license
+/** Repo stats: count, total disk usage, most common license
+ *
+ * filter by isOwnRepo so only "owned" repos count per config.
+ * `totalDiskUsage` sums bytes, `repoCount` tallies, `mainLicense` is most
+ * common SPDX identifier (or 'No License' if none found).
+ */
 export function parseCodebaseStats(data: GitHubUser) {
   let totalDiskUsage = 0
   let repoCount = 0
@@ -60,7 +79,13 @@ export function parseCodebaseStats(data: GitHubUser) {
   return { repoCount, totalDiskUsage, mainLicense }
 }
 
-// Calculate current contribution streak (consecutive day with commits)
+/** 
+ * Calculate current contribution streak (consecutive day with commits)
+ *
+ * iterate from last day backwards; stop at first day with 0 commits.
+ * flatMap weeks -> days give all contribution days; look at the tail end
+ * because contribution calendar are ordered oldest → newest.
+ */
 export function parseStreak(data: GitHubUser) {
   const days = data.contributionsCollection.contributionCalendar.weeks.flatMap(
     (w: ContributionWeek) => w.contributionDays,
